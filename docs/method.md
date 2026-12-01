@@ -33,7 +33,8 @@ Both skills were used for a month on one long-running multi-agent software proje
 - **/deepcheck, 40 logged runs:** about 1 run in 3 moved the claimant's verdict (read by hand; the log fields are free text,
   so this was not counted by a script). Real catches: a /dig report saying a fix was "never built" when git showed it had been,
   and a builder saying a check ran on every run while the process doing it had started a week earlier on old code.
-- **/dig, 7 sessions:** predictions were written; none was scored.
+- **/dig, 7 sessions, all on recurring problems:** predictions were written; none was scored. The public version is widened
+  to any problem whose cause is unknown (past fixes become optional); that wider use is untested.
 - **Not known:** whether the claims /deepcheck confirmed turned out true (the "fill in the outcome later" field was empty in
   40 of 40 runs), and its catch rate (no run had a planted error).
 - **Blind spot found:** neither skill asked for the date of evidence. In 4 checked cases an old process, an old commit or a

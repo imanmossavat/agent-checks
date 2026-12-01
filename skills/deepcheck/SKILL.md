@@ -11,11 +11,16 @@ Why (docs/method.md): agents look for confirming evidence, sound sure when they 
 premise from the top travels through everything below it. One mandate, one answer, one verification pass: many small rounds
 cost tokens and change little.
 
-## Settings (fill in once when you copy this skill)
+## Settings (read from the repo's CLAUDE.md section "Checks"; if absent, ask once and add them there)
 - EVIDENCE: where the facts live in this repo (logs, test output, screenshots, data files) and which file records the code
   version a run used (e.g. a `commit` field in a run log).
 - CHECK_LOG: where each run is logged, e.g. `docs/checks/deepcheck.jsonl`.
 - NEVER: actions the checker never takes (e.g. merge, deploy, spend money, touch production).
+
+## Input from /dig (the handoff)
+When the claim comes from a /dig report: the claim is its mechanism; its prediction is the pre-registered "true if / false if"
+of step 0; its `check` (from PREDICTIONS) becomes this run's `check`, unchanged. Rivals in step 1.5 must include the past-fix
+explanations /dig listed. A verdict of `confirmed` here means "worth building the fix"; the prediction is still scored later.
 
 ## 0. Before anyone looks (write it into the mandate)
 - **The user's score, not a stand-in.** Name the numbers the user would judge by and the baseline to compare against (same
@@ -71,9 +76,9 @@ Under it: the user's score against the baseline, new hypotheses or solutions, th
 could not check.
 
 ## 5. Log and close the loop
-Append one JSON line to CHECK_LOG: `ts` (from the clock, not typed), `claim`, `checker`, `responder`, `seeded`, `statements`,
-`verdict_before`, `verdict_after` (one of the four verdict words each), `checker_errors`, `cost`, and
-**`outcome_check`: the command or query that will show later whether a confirmed claim held, and the date to run it.**
-A rule that says "fill this in later" without a check that someone runs does not get filled in.
-To learn the catch rate, plant a known-false claim in some runs (`seeded: true`, with the expected verdict). After about 10
-runs, read the log: how often did the verdict change, how many planted errors were caught, and did a confirmed claim turn out wrong?
+Append one JSON line to CHECK_LOG: `ts` (from the clock, not typed), `claim`, `checker`, `responder`, `seeded` (+ `expected`),
+`statements`, `verdict_before`, `verdict_after` (one of the four verdict words each), `checker_errors`, `cost`, and
+`check`: `{"cmd": "<command that exits 0 if the claim held>", "due": "YYYY-MM-DD"}`. A rule that says "fill this in later"
+without a command someone runs does not get filled in: `scripts/score.py` runs due checks and writes `outcome` (held / wrong).
+To learn the catch rate, plant a known-false claim in some runs (`seeded: true`, `expected: "not confirmed"`). After about
+10 runs, read the log: how often did the verdict change, how many planted errors were caught, did a confirmed claim score `wrong`?
