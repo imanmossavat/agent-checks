@@ -1,0 +1,8 @@
+*.db
+__pycache__/
+vendor/
+
+# Your own project files stay local; only the example is tracked.
+projects/*
+!projects/__init__.py
+!projects/example.py
