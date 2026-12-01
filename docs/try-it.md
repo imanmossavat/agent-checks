@@ -19,7 +19,7 @@ flowchart LR
 
 ## 2. Setup (2 minutes)
 ```bash
-git clone <this repo> ~/code/agent-checks
+git clone https://github.com/imanmossavat/agent-checks.git ~/code/agent-checks
 python3 ~/code/agent-checks/examples/make_toy.py ~/toyshop     # toy repo with a planted bug, skills installed
 cd ~/toyshop && claude --setting-sources project,local
 ```

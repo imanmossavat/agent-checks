@@ -31,7 +31,7 @@ Counting is plain SQL. A model is used only to put a label on free text, and tha
 ## Quick start
 
 ```bash
-git clone <this repo> agent-checks && cd agent-checks
+git clone https://github.com/imanmossavat/agent-checks.git agent-checks && cd agent-checks
 
 # 1. Tell it about your project: copy the example and point it at your transcripts
 cp projects/example.py projects/myproj.py

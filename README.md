@@ -17,7 +17,7 @@ Where the two checking skills come from, and what a month of use did and did not
 
 ## Install
 ```bash
-git clone <this repo> ~/code/agent-checks
+git clone https://github.com/imanmossavat/agent-checks.git ~/code/agent-checks
 mkdir -p .claude/skills && cp -R ~/code/agent-checks/skills/{deepcheck,dig,sessions} .claude/skills/
 ```
 A skill with the same name in `~/.claude/skills/` was loaded in preference to the repo's copy in our test; remove it, or
